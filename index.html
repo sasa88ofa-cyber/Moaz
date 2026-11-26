@@ -4,416 +4,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>To Moaz | 18th Birthday</title>
+<title>إلى البشمهندس معاذ | 18 سنة</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: 'Cairo', sans-serif;
-  background: #080808;
-  color: #fff;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-.gold {
-  color: #e7c46c;
+    font-family: 'Cairo', sans-serif;
+    background: #050505;
+    color: #f5d27a;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 #particles {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
 }
 
-.particle {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #e7c46c;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #e7c46c;
-  animation: rise linear infinite;
+.gold {
+    color: #e9bd58;
 }
 
-@keyframes rise {
-  from {
-    transform: translateY(105vh);
-    opacity: 0;
-  }
-  20% { opacity: 1; }
-  to {
-    transform: translateY(-10vh);
-    opacity: 0;
-  }
+/* شاشة الباسورد */
+.login {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #242016, #050505 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    padding: 20px;
 }
 
-.screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  position: relative;
-  z-index: 1;
+.login-box {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #b58b35;
+    border-radius: 22px;
+    background: rgba(15,15,15,.95);
+    box-shadow: 0 0 35px #b58b3525;
 }
 
-.login-card {
-  width: 100%;
-  max-width: 390px;
-  background: linear-gradient(145deg,#181818,#0c0c0c);
-  border: 1px solid #9e803d;
-  border-radius: 22px;
-  padding: 35px 25px;
-  text-align: center;
-  box-shadow: 0 0 45px #c49b3b20;
+.login-box h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
-.crown {
-  font-size: 55px;
-  margin-bottom: 12px;
-}
-
-.login-card h1 {
-  color: #e7c46c;
-  font-size: 27px;
-  margin-bottom: 10px;
-}
-
-.login-card p {
-  color: #aaa;
-  line-height: 2;
-  font-size: 14px;
+.login-box p {
+    color: #c9b98e;
+    margin-bottom: 25px;
 }
 
 input {
-  width: 100%;
-  margin-top: 25px;
-  padding: 15px;
-  border: 1px solid #9e803d;
-  border-radius: 12px;
-  background: #080808;
-  color: #e7c46c;
-  font-size: 20px;
-  text-align: center;
-  letter-spacing: 5px;
-  outline: none;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #b58b35;
+    border-radius: 12px;
+    background: #090909;
+    color: #f5d27a;
+    font-size: 19px;
+    text-align: center;
+    outline: none;
+    font-family: inherit;
+    letter-spacing: 3px;
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 18px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg,#f0d58a,#a77d28);
-  color: #111;
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, #f5d27a, #a97820);
+    color: #15100a;
+    padding: 13px 30px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
 }
 
 #error {
-  color: #ff7777;
-  margin-top: 12px;
-  font-size: 13px;
+    color: #ff7777;
+    margin-top: 12px;
+    font-size: 14px;
 }
 
-#main {
-  display: none;
-  position: relative;
-  z-index: 1;
-  padding: 35px 16px 60px;
+/* الموقع */
+#content {
+    display: none;
+    position: relative;
+    z-index: 1;
+    padding: 35px 16px 60px;
+    max-width: 850px;
+    margin: auto;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .hero {
-  text-align: center;
-  padding: 35px 10px;
+    text-align: center;
+    padding: 35px 10px;
 }
 
 .hero .small {
-  color: #c5a45b;
-  letter-spacing: 4px;
-  font-size: 12px;
+    color: #c7a85c;
+    font-size: 17px;
 }
 
 .hero h1 {
-  font-size: clamp(42px,10vw,75px);
-  color: #e7c46c;
-  text-shadow: 0 0 30px #d4a93b55;
-  margin: 12px 0;
-  direction: ltr;
+    font-size: clamp(35px, 8vw, 65px);
+    font-weight: 900;
+    margin: 12px 0;
+    background: linear-gradient(90deg, #fff0b5, #c18c2d, #ffe8a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.hero .age {
-  font-size: 75px;
-  font-weight: 800;
-  color: transparent;
-  -webkit-text-stroke: 2px #d6b35e;
-  line-height: 1.3;
+.number {
+    font-size: clamp(90px, 25vw, 160px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #d5a63f;
+    text-shadow: 0 0 35px #d5a63f55;
 }
 
-.hero p {
-  color: #aaa;
-  margin-top: 12px;
+.hero h2 {
+    font-size: 23px;
+    color: #f6e2ad;
+    margin-top: 8px;
 }
 
 .line {
-  width: 100px;
-  height: 2px;
-  margin: 25px auto;
-  background: linear-gradient(90deg,transparent,#e7c46c,transparent);
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d5a63f, transparent);
+    margin: 25px auto;
 }
 
-.message-card {
-  max-width: 750px;
-  margin: 15px auto;
-  padding: 30px 24px;
-  background: linear-gradient(145deg,#171717,#0d0d0d);
-  border: 1px solid #78602f;
-  border-radius: 20px;
-  box-shadow: 0 15px 45px #000;
+.message {
+    background: linear-gradient(145deg, #17140e, #090909);
+    border: 1px solid #9e792e;
+    border-radius: 22px;
+    padding: 30px 24px;
+    box-shadow: 0 0 35px #d5a63f12;
+    line-height: 2.3;
+    color: #e8dcc0;
+    font-size: 16px;
 }
 
-.message-card h2 {
-  color: #e7c46c;
-  text-align: center;
-  font-size: 23px;
-  margin-bottom: 20px;
+.message h2 {
+    text-align: center;
+    color: #f1ca70;
+    font-size: 25px;
+    margin-bottom: 20px;
 }
 
-.message-card p {
-  color: #dedede;
-  line-height: 2.3;
-  font-size: 15px;
-  margin-bottom: 15px;
+.message p {
+    margin-bottom: 18px;
 }
 
 .signature {
-  text-align: center;
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid #574722;
+    text-align: center;
+    margin-top: 30px;
+    color: #f1ca70;
+    font-size: 20px;
+    font-weight: 800;
 }
 
-.signature .joke {
-  color: #e7c46c;
-  font-weight: 800;
-  font-size: 19px;
-  margin-bottom: 10px;
+.signature span {
+    display: block;
+    font-size: 15px;
+    color: #c9b98e;
+    margin-top: 8px;
 }
 
-.signature .name {
-  color: #fff;
-  font-size: 21px;
-  font-weight: 800;
-  margin-top: 15px;
-}
-
-.signature .heart {
-  font-size: 30px;
-  margin-top: 10px;
-}
-
-.footer {
-  text-align: center;
-  color: #927a48;
-  font-size: 12px;
-  margin-top: 30px;
-}
-
-@media(max-width:480px) {
-  .message-card {
-    padding: 24px 18px;
-  }
-  .message-card p {
-    font-size: 14px;
-  }
+footer {
+    text-align: center;
+    color: #806b40;
+    margin-top: 35px;
+    font-size: 13px;
 }
 </style>
 </head>
 
 <body>
 
-<div id="particles"></div>
+<canvas id="particles"></canvas>
 
 <!-- شاشة الدخول -->
+<div class="login" id="login">
+    <div class="login-box">
+        <div style="font-size:45px;">👑</div>
+        <h1 class="gold">البشمهندس معاذ</h1>
+        <p>في مفاجأة مستنياك بمناسبة عيد ميلادك الـ18</p>
 
-<section class="screen" id="login">
-  <div class="login-card">
-    <div class="crown">👑</div>
+        <input
+            type="password"
+            id="password"
+            placeholder="اكتب الباسورد"
+            maxlength="8"
+            inputmode="numeric"
+        >
 
-    <h1>أهلاً يا معاذ</h1>
-
-    <p>
-      فيه رسالة مخصوص ليك بمناسبة يومك المميز.
-      <br>
-      بس لازم تدخل الباسورد الأول ❤️
-    </p>
-
-    <input
-      type="password"
-      id="password"
-      placeholder="••••••••"
-      maxlength="8"
-      inputmode="numeric"
-    >
-
-    <button onclick="checkPassword()">افتح رسالتك</button>
-
-    <div id="error"></div>
-  </div>
-</section>
-
-<!-- الصفحة الرئيسية -->
-
-<main id="main">
-
-  <section class="hero">
-    <div class="small">A SPECIAL DAY FOR A SPECIAL PERSON</div>
-
-    <h1>MOAZ</h1>
-
-    <div class="age">18</div>
-
-    <p>HAPPY 18TH BIRTHDAY</p>
-
-    <div class="line"></div>
-
-    <p class="gold">بداية سنة جديدة من حياتك ❤️</p>
-  </section>
-
-  <section class="message-card">
-
-    <h2>إلى أخويا معاذ ❤️</h2>
-
-    <p>
-      كل سنة وأنت طيب يا معاذ، وكل سنة وأنت أخويا وسندي وصاحبي،
-      وكل سنة وأنت بخير وناجح ومحقق كل اللي بتتمناه.
-    </p>
-
-    <p>
-      النهارده مش يوم عادي، النهارده يوم ميلاد أخويا اللي كبر
-      وبقى عنده 18 سنة، وبدأ مرحلة جديدة من حياته.
-    </p>
-
-    <p>
-      يمكن مش بعرف أقولك الكلام ده كتير، ويمكن ساعات بنختلف
-      ونتخانق على حاجات تافهة، بس عايزك تعرف إن مهما حصل،
-      أنت أخويا، ووجودك في حياتي حاجة كبيرة عندي.
-    </p>
-
-    <p>
-      عايزك دايمًا تبقى واثق في نفسك، وماتخليش أي حاجة توقفك
-      عن حلمك. خليك قوي، واجتهد، وافتكر إن لسه قدامك حاجات
-      كتير حلوة مستنياك.
-    </p>
-
-    <p>
-      أتمنى أشوفك دايمًا في أحسن مكان، وأشوفك ناجح وفخور بنفسك،
-      وأفضل طول عمري فخور إني أخوك.
-    </p>
-
-    <p>
-      18 سنة عدّوا، ولسه إن شاء الله أجمل أيامك جاية.
-      مهما كبرت، هتفضل أخويا اللي ليه مكانة محدش يقدر ياخدها.
-    </p>
-
-    <p>
-      أتمنى السنة الجديدة دي تكون مليانة فرحة ونجاح وضحك،
-      وتحقق فيها حاجات كنت فاكر إنها بعيدة.
-      وخليك دايمًا عارف إن ليك أخ ضهرك وسندك في أي وقت.
-    </p>
-
-    <p>
-      كل سنة وأنت طيب يا معاذ، وعقبال سنين كتير مليانة نجاح
-      وفرحة وسعادة، وتفضل دايمًا منور حياتنا.
-    </p>
-
-    <div class="signature">
-
-      <div class="line"></div>
-
-      <div class="joke">
-        ومعلش بقى يا موزة 😂❤️
-      </div>
-
-      <p>
-        أنت عارف إن الحالة ضنك، معرفتش أجيب حاجة 😂
-      </p>
-
-      <div class="name">
-        أخوك مصطفى إبراهيم
-      </div>
-
-      <div class="heart">❤️</div>
-
+        <button onclick="enterSite()">افتح المفاجأة ✨</button>
+        <div id="error"></div>
     </div>
+</div>
 
-  </section>
+<!-- محتوى الموقع -->
+<main id="content">
 
-  <div class="footer">
-    MADE WITH LOVE • FOR MOAZ
-  </div>
+    <section class="hero">
+        <div class="small">A SPECIAL DAY FOR A SPECIAL PERSON</div>
+
+        <h1>MOAZ</h1>
+
+        <div class="number">18</div>
+
+        <h2>عيد ميلاد سعيد يا بشمهندس ❤️</h2>
+
+        <div class="line"></div>
+        <p>إلى البشمهندس معاذ.. يومك المميز 🎂</p>
+    </section>
+
+    <section class="message">
+
+        <h2>إلى البشمهندس معاذ ❤️</h2>
+
+        <p>
+            كل سنة وأنت طيب يا بشمهندس معاذ،
+            وكل سنة وأنت بخير وسعادة وراحة بال.
+            النهارده مش يوم عادي، النهارده يوم ميلاد شخص
+            غالي وله مكانة كبيرة.
+        </p>
+
+        <p>
+            النهارده بتكمل 18 سنة، وبتبدأ مرحلة جديدة
+            من حياتك، مرحلة فيها أحلام أكبر وطموحات
+            أكتر وحاجات كتير مستنياك تحققها.
+        </p>
+
+        <p>
+            عايز أقولك إنك شخص مميز، ووجودك في حياتنا
+            له قيمة كبيرة، وأتمنى تفضل دايمًا ناجح
+            ومبسوط وتوصل لكل حاجة نفسك فيها.
+        </p>
+
+        <p>
+            أتمنى أشوفك في أعلى المراتب، وأشوف اسمك
+            دايمًا مرتبط بالنجاح والتفوق.
+            وإن شاء الله أشوفك أحسن بشمهندس في الدنيا،
+            وتحقق كل أحلامك واحدة واحدة.
+        </p>
+
+        <p>
+            مهما كبرت السنين، ومهما اتغيرت الظروف،
+            أتمنى تفضل بنفس روحك وجدعنتك وضحكتك،
+            وتفضل دايمًا شخص نعتز بيه ونفتخر بيه.
+        </p>
+
+        <p>
+            وخلي بالك إن سن الـ18 مش مجرد رقم،
+            دي بداية حكاية جديدة، فاستمتع بكل لحظة،
+            وخليك واثق في نفسك وفي قدراتك،
+            ومتخليش أي حاجة توقفك عن حلمك.
+        </p>
+
+        <p>
+            وفي الآخر، أتمنى لك سنة جديدة مليانة
+            نجاح وفرحة وأيام حلوة،
+            وتكون أحسن من كل السنين اللي فاتت.
+            وكل سنة وأنت طيب يا بشمهندس معاذ ❤️
+        </p>
+
+        <div class="line"></div>
+
+        <p style="text-align:center; color:#f1ca70; font-weight:800;">
+            ومعلش بقى يا موزة 😂❤️
+            <br>
+            أنت عارف إن الحالة ضنك، معرفتش أجيب حاجة 😂
+        </p>
+
+        <div class="signature">
+            أخوك مصطفى إبراهيم
+            <span>❤️ مع خالص الحب والتقدير ❤️</span>
+        </div>
+
+    </section>
+
+    <footer>
+        MADE WITH LOVE ❤️ | 2026
+    </footer>
 
 </main>
 
 <script>
+function enterSite() {
+    const pass = document.getElementById("password").value;
 
-// المؤثرات الذهبية
-
-function createParticle() {
-  const p = document.createElement("div");
-  p.className = "particle";
-
-  p.style.left = Math.random() * 100 + "vw";
-  p.style.animationDuration = (5 + Math.random() * 8) + "s";
-  p.style.opacity = Math.random();
-
-  document.getElementById("particles").appendChild(p);
-
-  setTimeout(() => p.remove(), 14000);
+    if (pass === "27112008") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+    } else {
+        document.getElementById("error").textContent =
+            "الباسورد غلط، حاول تاني ❤️";
+    }
 }
-
-setInterval(createParticle, 180);
-
-// التحقق من الباسورد
-
-function checkPassword() {
-
-  const pass = document.getElementById("password").value;
-
-  if (pass === "27112008") {
-
-    document.getElementById("login").style.display = "none";
-    document.getElementById("main").style.display = "block";
-
-    window.scrollTo(0,0);
-
-  } else {
-
-    document.getElementById("error").textContent =
-      "الباسورد غلط، حاول تاني يا معاذ ❤️";
-
-  }
-}
-
-// زر Enter
 
 document.getElementById("password").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") checkPassword();
+    if (e.key === "Enter") {
+        enterSite();
+    }
 });
 
+/* ذرات ذهبية متحركة */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 65; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 0.5,
+        speed: Math.random() * 0.6 + 0.2,
+        opacity: Math.random()
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(231, 185, 76, ${p.opacity})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#d5a63f";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
 </script>
 
 </body>
